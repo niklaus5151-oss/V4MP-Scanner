@@ -1,0 +1,537 @@
+--[=[
+ d888b  db    db d888888b      .d888b.      db      db    db  .d8b.  
+88' Y8b 88    88   `88'        VP  `8D      88      88    88 d8' `8b 
+88      88    88    88            odD'      88      88    88 88ooo88 
+88  ooo 88    88    88          .88'        88      88    88 88~~~88 
+88. ~8~ 88b  d88   .88.        j88.         88booo. 88b  d88 88   88    @uniquadev
+ Y888P  ~Y8888P' Y888888P      888888D      Y88888P ~Y8888P' YP   YP  CONVERTER 
+]=]
+
+-- Instances: 71 | Scripts: 5 | Modules: 12 | Tags: 0
+local G2L = {};
+
+-- StarterGui.V4MP Scanner
+G2L["1"] = Instance.new("ScreenGui", game:GetService("CoreGui"):WaitForChild("RobloxGui"));
+G2L["1"]["Name"] = [[V4MP Scanner]];
+G2L["1"]["ZIndexBehavior"] = Enum.ZIndexBehavior.Sibling;
+G2L["1"]["ResetOnSpawn"] = false;
+
+
+-- StarterGui.V4MP Scanner.Frame
+G2L["2"] = Instance.new("Frame", G2L["1"]);
+G2L["2"]["BorderSizePixel"] = 2;
+G2L["2"]["BackgroundColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["2"]["Size"] = UDim2.new(0, 498, 0, 231);
+G2L["2"]["Position"] = UDim2.new(0.12586, 0, 0.22814, 0);
+G2L["2"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+
+
+-- StarterGui.V4MP Scanner.Frame.Ex
+G2L["3"] = Instance.new("TextButton", G2L["2"]);
+G2L["3"]["TextWrapped"] = true;
+G2L["3"]["TextStrokeTransparency"] = 0;
+G2L["3"]["BorderSizePixel"] = 0;
+G2L["3"]["TextSize"] = 14;
+G2L["3"]["TextScaled"] = true;
+G2L["3"]["TextColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["3"]["BackgroundColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["3"]["FontFace"] = Font.new([[rbxasset://fonts/families/SourceSansPro.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+G2L["3"]["Size"] = UDim2.new(0, 195, 0, 32);
+G2L["3"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["3"]["Text"] = [[Execute]];
+G2L["3"]["Name"] = [[Ex]];
+G2L["3"]["Visible"] = false;
+G2L["3"]["Position"] = UDim2.new(0.04401, 0, 0.77488, 0);
+
+
+-- StarterGui.V4MP Scanner.Frame.Ex.LocalScript
+G2L["4"] = Instance.new("LocalScript", G2L["3"]);
+
+
+
+-- StarterGui.V4MP Scanner.Frame.Ex.UIStroke
+G2L["5"] = Instance.new("UIStroke", G2L["3"]);
+G2L["5"]["Thickness"] = 3;
+G2L["5"]["Color"] = Color3.fromRGB(0, 255, 0);
+
+
+-- StarterGui.V4MP Scanner.Frame.Ex.UIStroke
+G2L["6"] = Instance.new("UIStroke", G2L["3"]);
+G2L["6"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
+G2L["6"]["Color"] = Color3.fromRGB(0, 255, 0);
+
+
+-- StarterGui.V4MP Scanner.Frame.Ex.UICorner
+G2L["7"] = Instance.new("UICorner", G2L["3"]);
+
+
+
+-- StarterGui.V4MP Scanner.Frame.TextButton
+G2L["8"] = Instance.new("TextButton", G2L["2"]);
+G2L["8"]["TextWrapped"] = true;
+G2L["8"]["TextStrokeTransparency"] = 0;
+G2L["8"]["TextSize"] = 14;
+G2L["8"]["TextScaled"] = true;
+G2L["8"]["TextColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["8"]["BackgroundColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["8"]["FontFace"] = Font.new([[rbxasset://fonts/families/SourceSansPro.json]], Enum.FontWeight.Bold, Enum.FontStyle.Normal);
+G2L["8"]["Size"] = UDim2.new(0, 350, 0, 100);
+G2L["8"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["8"]["Text"] = [[Scan]];
+G2L["8"]["Position"] = UDim2.new(0.14679, 0, 0.28044, 0);
+
+
+-- StarterGui.V4MP Scanner.Frame.TextButton.LocalScript
+G2L["9"] = Instance.new("LocalScript", G2L["8"]);
+
+
+
+-- StarterGui.V4MP Scanner.Frame.TextButton.UICorner
+G2L["a"] = Instance.new("UICorner", G2L["8"]);
+
+
+
+-- StarterGui.V4MP Scanner.Frame.TextButton.UIStroke
+G2L["b"] = Instance.new("UIStroke", G2L["8"]);
+G2L["b"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
+G2L["b"]["Color"] = Color3.fromRGB(255, 255, 0);
+
+
+-- StarterGui.V4MP Scanner.Frame.TextButton.UIStroke
+G2L["c"] = Instance.new("UIStroke", G2L["8"]);
+G2L["c"]["Thickness"] = 3;
+G2L["c"]["Color"] = Color3.fromRGB(255, 255, 0);
+
+
+-- StarterGui.V4MP Scanner.Frame.Key
+G2L["d"] = Instance.new("StringValue", G2L["2"]);
+G2L["d"]["Name"] = [[Key]];
+
+
+-- StarterGui.V4MP Scanner.Frame.MainText
+G2L["e"] = Instance.new("TextLabel", G2L["2"]);
+G2L["e"]["TextWrapped"] = true;
+G2L["e"]["TextStrokeTransparency"] = 0;
+G2L["e"]["BorderSizePixel"] = 0;
+G2L["e"]["TextSize"] = 14;
+G2L["e"]["TextScaled"] = true;
+G2L["e"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["e"]["FontFace"] = Font.new([[rbxasset://fonts/families/SourceSansPro.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+G2L["e"]["TextColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["e"]["BackgroundTransparency"] = 1;
+G2L["e"]["Size"] = UDim2.new(0, 498, 0, 50);
+G2L["e"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["e"]["Text"] = [[V4MP Scanner]];
+G2L["e"]["Name"] = [[MainText]];
+G2L["e"]["Position"] = UDim2.new(-0.00197, 0, 0, 0);
+
+
+-- StarterGui.V4MP Scanner.Frame.MainText.UIStroke
+G2L["f"] = Instance.new("UIStroke", G2L["e"]);
+G2L["f"]["Thickness"] = 3;
+G2L["f"]["Color"] = Color3.fromRGB(255, 0, 0);
+
+
+-- StarterGui.V4MP Scanner.Frame.Cl
+G2L["10"] = Instance.new("TextButton", G2L["2"]);
+G2L["10"]["TextWrapped"] = true;
+G2L["10"]["TextStrokeTransparency"] = 0;
+G2L["10"]["BorderSizePixel"] = 0;
+G2L["10"]["TextSize"] = 14;
+G2L["10"]["TextScaled"] = true;
+G2L["10"]["TextColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["10"]["BackgroundColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["10"]["FontFace"] = Font.new([[rbxasset://fonts/families/SourceSansPro.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+G2L["10"]["Size"] = UDim2.new(0, 179, 0, 32);
+G2L["10"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["10"]["Text"] = [[Clear]];
+G2L["10"]["Name"] = [[Cl]];
+G2L["10"]["Visible"] = false;
+G2L["10"]["Position"] = UDim2.new(0.60238, 0, 0.77488, 0);
+
+
+-- StarterGui.V4MP Scanner.Frame.Cl.LocalScript
+G2L["11"] = Instance.new("LocalScript", G2L["10"]);
+
+
+
+-- StarterGui.V4MP Scanner.Frame.Cl.UIStroke
+G2L["12"] = Instance.new("UIStroke", G2L["10"]);
+G2L["12"]["Thickness"] = 3;
+G2L["12"]["Color"] = Color3.fromRGB(255, 0, 0);
+
+
+-- StarterGui.V4MP Scanner.Frame.Cl.UIStroke
+G2L["13"] = Instance.new("UIStroke", G2L["10"]);
+G2L["13"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
+G2L["13"]["Color"] = Color3.fromRGB(255, 0, 0);
+
+
+-- StarterGui.V4MP Scanner.Frame.Cl.UICorner
+G2L["14"] = Instance.new("UICorner", G2L["10"]);
+
+
+
+-- StarterGui.V4MP Scanner.Frame.UIDrag
+G2L["15"] = Instance.new("LocalScript", G2L["2"]);
+G2L["15"]["Name"] = [[UIDrag]];
+
+
+-- StarterGui.V4MP Scanner.Frame.UICorner
+G2L["16"] = Instance.new("UICorner", G2L["2"]);
+
+
+
+-- StarterGui.V4MP Scanner.Frame.UIStroke
+G2L["17"] = Instance.new("UIStroke", G2L["2"]);
+G2L["17"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
+G2L["17"]["Color"] = Color3.fromRGB(255, 255, 255);
+
+
+-- StarterGui.V4MP Scanner.Frame.Object
+G2L["18"] = Instance.new("ObjectValue", G2L["2"]);
+G2L["18"]["Name"] = [[Object]];
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor
+G2L["19"] = Instance.new("Frame", G2L["2"]);
+G2L["19"]["Visible"] = false;
+G2L["19"]["BorderSizePixel"] = 0;
+G2L["19"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["19"]["Size"] = UDim2.new(0, 451, 0, 142);
+G2L["19"]["Position"] = UDim2.new(0.04401, 0, 0.21645, 0);
+G2L["19"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["19"]["Name"] = [[Executor]];
+G2L["19"]["BackgroundTransparency"] = 1;
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Codebox
+G2L["1a"] = Instance.new("Frame", G2L["19"]);
+G2L["1a"]["BorderSizePixel"] = 0;
+G2L["1a"]["BackgroundColor3"] = Color3.fromRGB(36, 36, 36);
+G2L["1a"]["Size"] = UDim2.new(1, 0, 0.79982, 0);
+G2L["1a"]["Position"] = UDim2.new(0.01571, 0, 0.02827, 0);
+G2L["1a"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["1a"]["Name"] = [[Codebox]];
+G2L["1a"]["BackgroundTransparency"] = 0.5;
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Codebox.UIStroke
+G2L["1b"] = Instance.new("UIStroke", G2L["1a"]);
+G2L["1b"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
+G2L["1b"]["Color"] = Color3.fromRGB(51, 51, 51);
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Codebox.Textbox
+G2L["1c"] = Instance.new("ScrollingFrame", G2L["1a"]);
+G2L["1c"]["Active"] = true;
+G2L["1c"]["BorderSizePixel"] = 0;
+G2L["1c"]["CanvasSize"] = UDim2.new(0, 0, 0, 0);
+G2L["1c"]["BackgroundColor3"] = Color3.fromRGB(25, 25, 25);
+G2L["1c"]["Name"] = [[Textbox]];
+G2L["1c"]["AnchorPoint"] = Vector2.new(0.5, 0.5);
+G2L["1c"]["AutomaticCanvasSize"] = Enum.AutomaticSize.X;
+G2L["1c"]["Size"] = UDim2.new(1.07908, -50, 1, 0);
+G2L["1c"]["Position"] = UDim2.new(0.49668, 0, 0.5, 0);
+G2L["1c"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["1c"]["ScrollBarThickness"] = 5;
+G2L["1c"]["BackgroundTransparency"] = 1;
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Codebox.Textbox.Input
+G2L["1d"] = Instance.new("TextBox", G2L["1c"]);
+G2L["1d"]["Name"] = [[Input]];
+G2L["1d"]["TextXAlignment"] = Enum.TextXAlignment.Left;
+G2L["1d"]["ZIndex"] = 2;
+G2L["1d"]["BorderSizePixel"] = 0;
+G2L["1d"]["TextTransparency"] = 1;
+G2L["1d"]["TextSize"] = 14;
+G2L["1d"]["TextColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["1d"]["TextYAlignment"] = Enum.TextYAlignment.Top;
+G2L["1d"]["BackgroundColor3"] = Color3.fromRGB(31, 31, 31);
+G2L["1d"]["FontFace"] = Font.new([[rbxasset://fonts/families/Inconsolata.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+G2L["1d"]["AutomaticSize"] = Enum.AutomaticSize.XY;
+G2L["1d"]["MultiLine"] = true;
+G2L["1d"]["ClearTextOnFocus"] = false;
+G2L["1d"]["Size"] = UDim2.new(0.96203, 0, 1, 0);
+G2L["1d"]["Position"] = UDim2.new(0.03797, 0, 0, 0);
+G2L["1d"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["1d"]["Text"] = [[]];
+G2L["1d"]["BackgroundTransparency"] = 1;
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Codebox.Textbox.Input.UIPadding
+G2L["1e"] = Instance.new("UIPadding", G2L["1d"]);
+G2L["1e"]["PaddingTop"] = UDim.new(0, 5);
+G2L["1e"]["PaddingLeft"] = UDim.new(0, 10);
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Codebox.Textbox.Lines
+G2L["1f"] = Instance.new("ScrollingFrame", G2L["1c"]);
+G2L["1f"]["Active"] = true;
+G2L["1f"]["ScrollingDirection"] = Enum.ScrollingDirection.Y;
+G2L["1f"]["BorderSizePixel"] = 0;
+G2L["1f"]["CanvasSize"] = UDim2.new(0, 0, 0, 0);
+G2L["1f"]["ScrollingEnabled"] = false;
+G2L["1f"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["1f"]["Name"] = [[Lines]];
+G2L["1f"]["ScrollBarImageTransparency"] = 1;
+G2L["1f"]["Size"] = UDim2.new(-0.043, 50, 10, 0);
+G2L["1f"]["ScrollBarImageColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["1f"]["Position"] = UDim2.new(-0.01535, 0, 0, 0);
+G2L["1f"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["1f"]["ScrollBarThickness"] = 0;
+G2L["1f"]["BackgroundTransparency"] = 1;
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Codebox.Textbox.Lines.Label
+G2L["20"] = Instance.new("TextLabel", G2L["1f"]);
+G2L["20"]["ZIndex"] = 4;
+G2L["20"]["BorderSizePixel"] = 0;
+G2L["20"]["TextSize"] = 14;
+G2L["20"]["TextYAlignment"] = Enum.TextYAlignment.Top;
+G2L["20"]["BackgroundColor3"] = Color3.fromRGB(31, 31, 31);
+G2L["20"]["FontFace"] = Font.new([[rbxasset://fonts/families/Inconsolata.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+G2L["20"]["TextColor3"] = Color3.fromRGB(148, 148, 148);
+G2L["20"]["BackgroundTransparency"] = 1;
+G2L["20"]["RichText"] = true;
+G2L["20"]["Size"] = UDim2.new(-0.1559, 50, 1, 0);
+G2L["20"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["20"]["Text"] = [[1]];
+G2L["20"]["AutomaticSize"] = Enum.AutomaticSize.X;
+G2L["20"]["Name"] = [[Label]];
+G2L["20"]["Position"] = UDim2.new(0.1559, 0, 0, 0);
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Codebox.Textbox.Lines.Label.UIStroke
+G2L["21"] = Instance.new("UIStroke", G2L["20"]);
+G2L["21"]["Transparency"] = 1;
+G2L["21"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
+G2L["21"]["Color"] = Color3.fromRGB(51, 51, 51);
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Codebox.Textbox.Lines.Label.UIPadding
+G2L["22"] = Instance.new("UIPadding", G2L["20"]);
+G2L["22"]["PaddingTop"] = UDim.new(0, 5);
+G2L["22"]["PaddingRight"] = UDim.new(0, 24);
+G2L["22"]["PaddingLeft"] = UDim.new(0, 5);
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Codebox.UICorner
+G2L["23"] = Instance.new("UICorner", G2L["1a"]);
+
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Scripts
+G2L["24"] = Instance.new("Folder", G2L["19"]);
+G2L["24"]["Name"] = [[Scripts]];
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Scripts.Main
+G2L["25"] = Instance.new("LocalScript", G2L["24"]);
+G2L["25"]["Name"] = [[Main]];
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Scripts.Main.haxur
+G2L["26"] = Instance.new("ModuleScript", G2L["25"]);
+G2L["26"]["Name"] = [[haxur]];
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Scripts.Main.haxur.Highlighter
+G2L["27"] = Instance.new("ModuleScript", G2L["26"]);
+G2L["27"]["Name"] = [[Highlighter]];
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Scripts.Main.haxur.Highlighter.Lexer
+G2L["28"] = Instance.new("ModuleScript", G2L["27"]);
+G2L["28"]["Name"] = [[Lexer]];
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Scripts.Main.haxur.Highlighter.Lexer.Language
+G2L["29"] = Instance.new("ModuleScript", G2L["28"]);
+G2L["29"]["Name"] = [[Language]];
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Scripts.Main.haxur.CustomInput
+G2L["2a"] = Instance.new("ModuleScript", G2L["26"]);
+G2L["2a"]["Name"] = [[CustomInput]];
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Scripts.Main.haxur.CustomInput.InputCursor
+G2L["2b"] = Instance.new("Frame", G2L["2a"]);
+G2L["2b"]["ZIndex"] = 5;
+G2L["2b"]["BorderSizePixel"] = 0;
+G2L["2b"]["BackgroundColor3"] = Color3.fromRGB(162, 162, 162);
+G2L["2b"]["Size"] = UDim2.new(0, 4, 0, 20);
+G2L["2b"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["2b"]["Name"] = [[InputCursor]];
+G2L["2b"]["BackgroundTransparency"] = 1;
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Scripts.Main.haxur.CustomInput.LineHighlighter
+G2L["2c"] = Instance.new("Frame", G2L["2a"]);
+G2L["2c"]["BorderSizePixel"] = 0;
+G2L["2c"]["BackgroundColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["2c"]["Size"] = UDim2.new(1, 5, 0, 14);
+G2L["2c"]["Position"] = UDim2.new(0, -2, 0, 0);
+G2L["2c"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["2c"]["Name"] = [[LineHighlighter]];
+G2L["2c"]["BackgroundTransparency"] = 0.9;
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Scripts.Main.haxur.CustomInput.LineHighlighter.Outline
+G2L["2d"] = Instance.new("UIStroke", G2L["2c"]);
+G2L["2d"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
+G2L["2d"]["Name"] = [[Outline]];
+G2L["2d"]["Color"] = Color3.fromRGB(46, 46, 46);
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Scripts.Main.haxur.CustomInput.LineHighlighter.UIPadding
+G2L["2e"] = Instance.new("UIPadding", G2L["2c"]);
+G2L["2e"]["PaddingLeft"] = UDim.new(0, 10);
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Scripts.Main.haxur.Lines
+G2L["2f"] = Instance.new("ModuleScript", G2L["26"]);
+G2L["2f"]["Name"] = [[Lines]];
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Scripts.Main.haxur.Indenter
+G2L["30"] = Instance.new("ModuleScript", G2L["26"]);
+G2L["30"]["Name"] = [[Indenter]];
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Scripts.Main.haxur.Autocomplete
+G2L["31"] = Instance.new("ModuleScript", G2L["26"]);
+G2L["31"]["Name"] = [[Autocomplete]];
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Scripts.Main.haxur.Autocomplete.AutocompleteFrame
+G2L["32"] = Instance.new("Frame", G2L["31"]);
+G2L["32"]["ZIndex"] = 5;
+G2L["32"]["BorderSizePixel"] = 0;
+G2L["32"]["BackgroundColor3"] = Color3.fromRGB(26, 26, 26);
+G2L["32"]["AutomaticSize"] = Enum.AutomaticSize.Y;
+G2L["32"]["Size"] = UDim2.new(0, 200, 0, 0);
+G2L["32"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["32"]["Name"] = [[AutocompleteFrame]];
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Scripts.Main.haxur.Autocomplete.AutocompleteFrame.UIStroke
+G2L["33"] = Instance.new("UIStroke", G2L["32"]);
+G2L["33"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
+G2L["33"]["Color"] = Color3.fromRGB(51, 51, 51);
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Scripts.Main.haxur.Autocomplete.AutocompleteFrame.UIListLayout
+G2L["34"] = Instance.new("UIListLayout", G2L["32"]);
+G2L["34"]["VerticalAlignment"] = Enum.VerticalAlignment.Bottom;
+G2L["34"]["SortOrder"] = Enum.SortOrder.LayoutOrder;
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Scripts.Main.haxur.Autocomplete.AutocompleteFrame.UICorner
+G2L["35"] = Instance.new("UICorner", G2L["32"]);
+G2L["35"]["CornerRadius"] = UDim.new(0, 5);
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Scripts.Main.haxur.Autocomplete.Language
+G2L["36"] = Instance.new("ModuleScript", G2L["31"]);
+G2L["36"]["Name"] = [[Language]];
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Scripts.Main.haxur.Autocomplete.Palete
+G2L["37"] = Instance.new("TextButton", G2L["31"]);
+G2L["37"]["RichText"] = true;
+G2L["37"]["BorderSizePixel"] = 0;
+G2L["37"]["TextXAlignment"] = Enum.TextXAlignment.Left;
+G2L["37"]["TextSize"] = 14;
+G2L["37"]["TextColor3"] = Color3.fromRGB(226, 226, 226);
+G2L["37"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["37"]["FontFace"] = Font.new([[rbxasset://fonts/families/Inconsolata.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+G2L["37"]["ZIndex"] = 6;
+G2L["37"]["BackgroundTransparency"] = 1;
+G2L["37"]["Size"] = UDim2.new(0, 200, 0, 25);
+G2L["37"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["37"]["Text"] = [[getfenv]];
+G2L["37"]["Name"] = [[Palete]];
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Scripts.Main.haxur.Autocomplete.Palete.UIPadding
+G2L["38"] = Instance.new("UIPadding", G2L["37"]);
+G2L["38"]["PaddingLeft"] = UDim.new(0, 35);
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Scripts.Main.haxur.Autocomplete.Palete.Icon
+G2L["39"] = Instance.new("ImageLabel", G2L["37"]);
+G2L["39"]["ZIndex"] = 6;
+G2L["39"]["BorderSizePixel"] = 0;
+G2L["39"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+-- [ERROR] cannot convert ImageContent, please report to "https://github.com/uniquadev/GuiToLuaConverter/issues"
+G2L["39"]["ImageColor3"] = Color3.fromRGB(255, 0, 0);
+G2L["39"]["AnchorPoint"] = Vector2.new(1, 0.5);
+G2L["39"]["Image"] = [[rbxassetid://12348119032]];
+G2L["39"]["Size"] = UDim2.new(0, 15, 0, 15);
+G2L["39"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["39"]["BackgroundTransparency"] = 1;
+G2L["39"]["Name"] = [[Icon]];
+G2L["39"]["Position"] = UDim2.new(0, -10, 0.5, 0);
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Scripts.Main.haxur.Autocomplete.Palete.UICorner
+G2L["3a"] = Instance.new("UICorner", G2L["37"]);
+G2L["3a"]["CornerRadius"] = UDim.new(0, 5);
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Scripts.Main.haxur.Shared
+G2L["3b"] = Instance.new("ModuleScript", G2L["26"]);
+G2L["3b"]["Name"] = [[Shared]];
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Scripts.Main.haxur.Textbox
+G2L["3c"] = Instance.new("Frame", G2L["26"]);
+G2L["3c"]["BorderSizePixel"] = 0;
+G2L["3c"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["3c"]["ClipsDescendants"] = true;
+G2L["3c"]["Size"] = UDim2.new(1, 0, 1, 0);
+G2L["3c"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["3c"]["Name"] = [[Textbox]];
+G2L["3c"]["BackgroundTransparency"] = 1;
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Scripts.Main.haxur.Textbox.Main
+G2L["3d"] = Instance.new("Frame", G2L["3c"]);
+G2L["3d"]["BorderSizePixel"] = 0;
+G2L["3d"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["3d"]["Size"] = UDim2.new(1, 0, 1, 0);
+G2L["3d"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["3d"]["Name"] = [[Main]];
+G2L["3d"]["BackgroundTransparency"] = 1;
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Scripts.Main.haxur.Textbox.Others
+G2L["3e"] = Instance.new("Frame", G2L["3c"]);
+G2L["3e"]["BorderSizePixel"] = 0;
+G2L["3e"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["3e"]["ClipsDescendants"] = true;
+G2L["3e"]["Size"] = UDim2.new(1, 0, 1, 0);
+G2L["3e"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["3e"]["Name"] = [[Others]];
+G2L["3e"]["BackgroundTransparency"] = 1;
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Scripts.Main.haxur.Textbox.Others.Hidden
+G2L["3f"] = Instance.new("Frame", G2L["3e"]);
+G2L["3f"]["Visible"] = false;
+G2L["3f"]["BorderSizePixel"] = 0;
+G2L["3f"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["3f"]["Size"] = UDim2.new(1, 0, 1, 0);
+G2L["3f"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["3f"]["Name"] = [[Hidden]];
+G2L["3f"]["BackgroundTransparency"] = 1;
+
+
+-- StarterGui.V4MP Scanner.Frame.Executor.Scripts.Main.haxur.Textbox.Others.Hidden.Icon
+G2L["40"] = Instance.new("ImageLabel", G2L["3f"]);
+G2L["40"]["BorderSizePixel"] = 0;
+G2L["40"]["ScaleType"] = Enum.ScaleType.Fit;
+G2L["40"]["BackgroundColor3"] = Co
